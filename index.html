@@ -171,4 +171,107 @@
 
   <h2>I got some gifts for you, would you want to open them?</h2>
 
-  <button class="yes" oncli
+  <button class="yes" onclick="goTo('page3')">YES</button>
+  <button class="no" onmouseover="moveNo(this)">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Your Gifts 🎁</h1>
+
+  <div class="gifts">
+    <div class="gift" onclick="goTo('gift1')">🌸 Gift One</div>
+    <div class="gift" onclick="goTo('gift2')">🎶 Gift Two</div>
+    <div class="gift" onclick="goTo('gift3')">💌 Gift Three</div>
+  </div>
+
+  <br>
+  <button class="yes" onclick="goTo('final')">One last thing..</button>
+</div>
+
+<!-- GIFT 1 -->
+<div class="page" id="gift1">
+  <h1>For my pretty princess 🌸</h1>
+
+  <div class="image-grid">
+    <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df">
+    <img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa">
+    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7">
+    <img src="https://images.unsplash.com/photo-1589712235274-8db9c6f29c77">
+  </div>
+
+  <p>For my pretty princess 💐🍰🍫</p>
+
+  <button class="yes" onclick="goTo('page3')">Back</button>
+</div>
+
+<!-- GIFT 2 -->
+<div class="page" id="gift2">
+  <h1>This song reminds me of you 🎶</h1>
+  <p><b>A Little Death – The Neighbourhood</b></p>
+
+  <div class="spotify">
+    <iframe
+      src="https://open.spotify.com/embed/track/2dBwB667LHQkLhdYlwLUZK"
+      width="100%"
+      height="380"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </div>
+
+  <button class="yes" onclick="goTo('page3')">Back</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page" id="gift3">
+  <h1>A letter for you 💌</h1>
+
+  <div class="letter">
+    <p>
+      I love you more than words can truly explain. You mean so much to me,
+      more than you probably realize. Your presence brings me peace, warmth,
+      and a kind of happiness I never knew before.
+    </p>
+
+    <div class="poem">
+      IF ONLY YOU COULD SEE YOURSELF THROUGH MY EYES,<br><br>
+      YOU ARE NOT AN ACCIDENT, YOU ARE GRACE MADE VISIBLE.<br><br>
+      IF ONLY YOU COULD SEE YOURSELF THROUGH MY EYES KHADIDJA
+    </div>
+  </div>
+
+  <button class="yes" onclick="goTo('page3')">Back</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="final">
+  <h1>
+    Between all these stars, you are the shiniest, the holiest,
+    the prettiest and the most gorgeous one my love ✨
+  </h1>
+
+  <p>
+    I love you Khadidja, even if all these stars die,
+    my love for you won’t die.<br><br>
+    Nhbk Khadidja 💙
+  </p>
+</div>
+
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    setTimeout(() => {
+      document.getElementById(id).classList.add('active');
+    }, 200);
+  }
+
+  function moveNo(btn) {
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 70 + "%";
+    btn.style.top = Math.random() * 70 + "%";
+  }
+</script>
+
+</body>
+</html>
